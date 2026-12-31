@@ -39,6 +39,9 @@
     align-items: center;
     width: 100%;
     margin-top: $gap-large;
+    > h2 {
+      margin-bottom: $gap-medium;
+    }
 
     .features {
       display: flex;
@@ -68,7 +71,7 @@
               stroke-width: $icon-stroke-width;
             }
           }
-          h2 {
+          h3 {
             font-size: $fs-medium;
             font-weight: 800;
             color: $primary-accent;
@@ -95,10 +98,10 @@
       justify-content: flex-start;
       align-items: flex-start;
       margin: 0;
-      h2 {
+      h3 {
         font-size: $fs-regular !important;
       }
-      h1,
+      h2,
       p {
         text-align: left;
       }

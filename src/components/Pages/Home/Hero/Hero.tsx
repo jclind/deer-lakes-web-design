@@ -26,10 +26,14 @@ const Hero = () => {
           <picture>
             <source
               srcSet='/images/DLWD_mockup_landing_page_200.webp'
+              width={200}
+              height={143}
               media='(max-width: 768px)'
             />
             <img
               src='/images/DLWD_mockup_landing_page_400.webp'
+              width={400}
+              height={287}
               alt='Design mockup'
             />
           </picture>

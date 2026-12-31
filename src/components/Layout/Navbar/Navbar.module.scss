@@ -67,6 +67,11 @@ $navbar-height-mobile: 70px;
         margin: $gap-small 0;
         box-sizing: content-box;
 
+        // The items with a dropdown are buttons. Keep them like the links.
+        &:hover {
+          text-decoration: underline;
+        }
+
         @media (max-width: $breakpoint-lg) {
           opacity: 0;
           transform: translateX(-20px);
@@ -139,6 +144,8 @@ $navbar-height-mobile: 70px;
         text-decoration: none;
         font-weight: 600;
         white-space: nowrap;
+        width: 100%;
+        text-align: left;
 
         &:hover {
           background: $primary-accent;

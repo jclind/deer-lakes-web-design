@@ -39,6 +39,8 @@ const TopLocationsPage = ({ locationName, nearby }: TopLocationsPageProps) => {
         <div className={styles.image}>
           <img
             src='/images/jesse_lind_headshot_500.webp'
+            width={500}
+            height={600}
             alt='Jesse Lind'
             loading='lazy'
           />

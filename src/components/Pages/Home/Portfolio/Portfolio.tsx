@@ -33,9 +33,9 @@ const Portfolio = () => {
       <div className='page__inner'>
         <div className={styles.content}>
           <div className={styles.header}>
-            <h1 className='section-title'>
+            <h2 className='section-title'>
               Recent work
-            </h1>
+            </h2>
             <div className={styles.right}>
               <p className='section-paragraph'>
                 A few sites and designs for small businesses, so you can see how I
@@ -49,10 +49,13 @@ const Portfolio = () => {
                 <img
                   src={project.imageSrc}
                   alt={project.title}
+                  // Every mockup is 3:2. A new one with another shape needs its own size.
+                  width={600}
+                  height={400}
                   loading='lazy'
                 />
                 <div className={styles.text}>
-                  <h2>{project.title}</h2>
+                  <h3>{project.title}</h3>
                   <p>{project.description}</p>
                 </div>
                 <ButtonLink

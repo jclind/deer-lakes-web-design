@@ -9,7 +9,12 @@ const AboutUs = () => {
       <div className='page__inner'>
         <div className={styles.container}>
           <div className={styles.image}>
-            <img src='/images/about_us.svg' alt='' />
+            <img
+              src='/images/about_us.svg'
+              alt=''
+              width={240}
+              height={180}
+            />
           </div>
           <div className={styles.content}>
             <div className={styles.our_goal}>
