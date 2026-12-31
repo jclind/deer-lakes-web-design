@@ -54,7 +54,8 @@ interface FAQItemProps {
 const FAQItem: React.FC<FAQItemProps> = ({ faq, isOpen, toggle }) => (
   <div className={styles.faqItem}>
     <button
-      type='button' // <-- add this
+      type='button'
+      aria-expanded={isOpen}
       className={`${styles['faq-question']} ${isOpen ? styles.open : ''}`}
       onClick={toggle}
     >
@@ -80,7 +81,7 @@ const Content = () => {
       <div className='page__inner'>
         <div className={styles.content}>
           <div className={styles.header}>
-            <h1>Frequently asked questions</h1>
+            <h2>Frequently asked questions</h2>
             <p>
               How the monthly plan works, what happens if you cancel, and a few
               other things people ask me.

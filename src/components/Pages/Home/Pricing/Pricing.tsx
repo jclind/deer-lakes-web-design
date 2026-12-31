@@ -5,9 +5,9 @@ const Pricing = () => {
   return (
     <div className={styles.pricing}>
       <div className='page__inner'>
-        <h1 className='section-title'>
+        <h2 className='section-title'>
           Pick a plan
-        </h1>
+        </h2>
         <PricingCardContainer />
       </div>
     </div>

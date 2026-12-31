@@ -8,6 +8,8 @@ const CallToAction = () => {
         <div className={styles.image}>
           <img
             src='/images/DLWD_icon_200.webp'
+            width={200}
+            height={200}
             alt='Deer Lakes Web Design Icon'
             loading='lazy'
           />

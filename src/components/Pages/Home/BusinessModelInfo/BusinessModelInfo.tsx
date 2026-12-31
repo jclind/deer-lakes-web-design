@@ -12,6 +12,8 @@ const BusinessModelInfo = () => {
           <div className={styles.headshot_image}>
             <img
               src='/images/jesse_lind_headshot_500.webp'
+              width={500}
+              height={600}
               alt='headshot'
               loading='lazy'
             />
@@ -21,11 +23,11 @@ const BusinessModelInfo = () => {
           </span>
         </div>
         <div className={styles.content}>
-          <h1 className='section-title'>
+          <h2 className='section-title'>
             Affordable websites
             <br />
             for small businesses
-          </h1>
+          </h2>
           <p className='section-paragraph'>
             For ${MONTHLY_SUM_PRICE} a month you get <strong>5 pages</strong>, the{' '}
             <strong>design</strong>, the <strong>build</strong>, and{' '}
@@ -42,7 +44,7 @@ const BusinessModelInfo = () => {
                   <div className={styles.icon__container}>
                     <BsCheckCircle className={styles.icon} />
                   </div>
-                  <h2>{feature.title}</h2>
+                  <h3>{feature.title}</h3>
                 </div>
                 <p>{feature.description}</p>
               </div>

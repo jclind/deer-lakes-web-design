@@ -8,12 +8,14 @@ const WebDesignImportance = () => {
         <div className={styles.image}>
           <img
             src='/images/jesse_lind_headshot_500.webp'
+            width={500}
+            height={600}
             alt='Jesse Lind Headshot'
             loading='lazy'
           />
         </div>
         <div className={styles.content}>
-          <h1 className='page-title'>What good web design takes</h1>
+          <h2 className='page-title'>What good web design takes</h2>
 
           <p className={styles.description}>
             I write every line of code for the sites I build. That gives me
@@ -24,9 +26,9 @@ const WebDesignImportance = () => {
           <div className={styles.web_design_info}>
             {info.map(item => (
               <div className={styles.info_item}>
-                <h2 className={`${styles.info_title} secondary-header`}>
+                <h3 className={`${styles.info_title} secondary-header`}>
                   {item.title}
-                </h2>
+                </h3>
                 <p className={styles.info_description}>{item.description}</p>
               </div>
             ))}

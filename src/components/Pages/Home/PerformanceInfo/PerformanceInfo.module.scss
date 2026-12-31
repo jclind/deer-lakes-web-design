@@ -11,14 +11,18 @@ $mobile-width: 380px;
     justify-content: center;
     align-items: center;
 
-    h1 {
+    h2 {
       max-width: 600px;
+      margin-bottom: $gap-medium;
     }
 
     .images_container {
       display: flex;
       flex-direction: column;
       gap: $gap-small;
+      // A set width, so the box doesn't collapse until the lazy images load.
+      width: 100%;
+      max-width: $mobile-width;
       .chart_image,
       .times_image {
         max-width: $mobile-width;
@@ -49,7 +53,8 @@ $mobile-width: 380px;
         .right {
           display: flex;
           flex-direction: column;
-          h2 {
+          h3 {
+            font-size: $fs-large;
             margin-bottom: $gap-small;
           }
           p {
@@ -75,6 +80,8 @@ $mobile-width: 380px;
       .box_2 {
         grid-column: 2;
         grid-row: 1 / span 2; // spans both rows
+        width: auto;
+        max-width: none;
         align-items: flex-end; // vertical centering
         justify-content: center; // horizontal centering
       }

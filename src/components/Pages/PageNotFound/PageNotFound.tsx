@@ -7,7 +7,12 @@ const PageNotFound = () => {
       <div className='page__inner'>
         <div className={styles.container}>
           <div className={styles.image}>
-            <img src='/images/page_not_found.svg' alt='Page Not Found' />
+            <img
+              src='/images/page_not_found.svg'
+              alt='Page Not Found'
+              width={648}
+              height={633}
+            />
           </div>
 
           <div className={styles.content}>
