@@ -39,6 +39,8 @@ const MobileNavItem: React.FC<{ item: NavLink; depth?: number }> = ({
   return (
     <div>
       <button
+        type='button'
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className={styles.accordionButton}
         style={{ paddingLeft: `${1 + depth}rem` }}
@@ -97,6 +99,46 @@ const Navbar = ({ currentPath }: NavbarProps) => {
     setOpenSubMenu(null)
   }
 
+  // Enter and Space send a click with detail 0, and they toggle. A mouse or
+  // touch click only opens, because hovering has already opened the menu and
+  // a toggle would shut it again.
+  const handleMenuClick = (e: React.MouseEvent, title: string) => {
+    const close = e.detail === 0 && openMenu === title
+    setOpenMenu(close ? null : title)
+    setOpenSubMenu(null)
+  }
+
+  const handleSubMenuClick = (e: React.MouseEvent, title: string) => {
+    const close = e.detail === 0 && openSubMenu === title
+    setOpenSubMenu(close ? null : title)
+  }
+
+  // True when keyboard focus has moved out of a menu. The hover check keeps a
+  // menu open under the mouse, or a click on one of its links would be lost.
+  const hasFocusLeft = (e: React.FocusEvent) =>
+    !e.currentTarget.contains(e.relatedTarget) &&
+    !e.currentTarget.matches(':hover')
+
+  const handleMenuBlur = (e: React.FocusEvent, title: string) => {
+    if (openMenu === title && hasFocusLeft(e)) handleMouseLeave()
+  }
+
+  const handleSubMenuBlur = (e: React.FocusEvent, title: string) => {
+    if (openSubMenu === title && hasFocusLeft(e)) setOpenSubMenu(null)
+  }
+
+  // Escape closes the innermost open menu and puts focus on its button.
+  const handleEscape = (
+    e: React.KeyboardEvent<HTMLElement>,
+    isMenuOpen: boolean,
+    close: () => void
+  ) => {
+    if (e.key !== 'Escape' || !isMenuOpen) return
+    e.stopPropagation()
+    e.currentTarget.querySelector('button')?.focus()
+    close()
+  }
+
   return (
     <div className={styles.navbar}>
       <div className={styles.inner}>
@@ -123,15 +165,28 @@ const Navbar = ({ currentPath }: NavbarProps) => {
                 className={styles.navItem}
                 onMouseEnter={() => handleMouseEnter(link.title)}
                 onMouseLeave={handleMouseLeave}
+                onBlur={e => handleMenuBlur(e, link.title)}
+                onKeyDown={e => handleEscape(e, isMenuOpen, handleMouseLeave)}
               >
-                <a
-                  href={link.path || '#'}
-                  className={`${styles.link} ${
-                    currentPath === link.path ? styles.active : ''
-                  }`}
-                >
-                  {link.title} {hasChildren && <LuChevronDown size={16} />}
-                </a>
+                {hasChildren ? (
+                  <button
+                    type='button'
+                    className={styles.link}
+                    aria-expanded={isMenuOpen}
+                    onClick={e => handleMenuClick(e, link.title)}
+                  >
+                    {link.title} <LuChevronDown size={16} />
+                  </button>
+                ) : (
+                  <a
+                    href={link.path}
+                    className={`${styles.link} ${
+                      currentPath === link.path ? styles.active : ''
+                    }`}
+                  >
+                    {link.title}
+                  </a>
+                )}
 
                 {/* First dropdown */}
                 {hasChildren && (
@@ -152,14 +207,25 @@ const Navbar = ({ currentPath }: NavbarProps) => {
                             hasSubChildren && handleSubMenuEnter(child.title)
                           }
                           onMouseLeave={handleSubMenuLeave}
+                          onBlur={e => handleSubMenuBlur(e, child.title)}
+                          onKeyDown={e =>
+                            handleEscape(e, isSubMenuOpen, handleSubMenuLeave)
+                          }
                         >
-                          <a
-                            href={child.path || '#'}
-                            className={styles.dropdownLink}
-                          >
-                            {child.title}{' '}
-                            {hasSubChildren && <LuChevronDown size={12} />}
-                          </a>
+                          {hasSubChildren ? (
+                            <button
+                              type='button'
+                              className={styles.dropdownLink}
+                              aria-expanded={isSubMenuOpen}
+                              onClick={e => handleSubMenuClick(e, child.title)}
+                            >
+                              {child.title} <LuChevronDown size={12} />
+                            </button>
+                          ) : (
+                            <a href={child.path} className={styles.dropdownLink}>
+                              {child.title}
+                            </a>
+                          )}
 
                           {/* Second dropdown */}
                           {hasSubChildren && (
