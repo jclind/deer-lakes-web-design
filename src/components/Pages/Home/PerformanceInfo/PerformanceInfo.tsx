@@ -13,6 +13,8 @@ const PerformanceInfo = () => {
             <div className={styles.chart_image}>
               <img
                 src='/images/DLWD_performance_stats_chart_medium.webp'
+                width={700}
+                height={700}
                 alt='Performance Info'
                 loading='lazy'
               />
@@ -20,6 +22,8 @@ const PerformanceInfo = () => {
             <div className={styles.times_image}>
               <img
                 src='/images/DLWD_performance_stats_times_medium.webp'
+                width={1000}
+                height={562}
                 alt='Performance Info'
                 loading='lazy'
               />

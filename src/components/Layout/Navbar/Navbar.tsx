@@ -103,6 +103,8 @@ const Navbar = ({ currentPath }: NavbarProps) => {
         <a href='/' className={styles.logo}>
           <img
             src='/images/DLWD_logo_small.webp'
+            width={263}
+            height={85}
             alt='Deer Lakes Web Designs'
           />
         </a>

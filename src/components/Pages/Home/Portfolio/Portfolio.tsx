@@ -49,6 +49,9 @@ const Portfolio = () => {
                 <img
                   src={project.imageSrc}
                   alt={project.title}
+                  // Every mockup is 3:2. A new one with another shape needs its own size.
+                  width={600}
+                  height={400}
                   loading='lazy'
                 />
                 <div className={styles.text}>

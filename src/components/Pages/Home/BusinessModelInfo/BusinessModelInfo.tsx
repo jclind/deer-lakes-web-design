@@ -12,6 +12,8 @@ const BusinessModelInfo = () => {
           <div className={styles.headshot_image}>
             <img
               src='/images/jesse_lind_headshot_500.webp'
+              width={500}
+              height={600}
               alt='headshot'
               loading='lazy'
             />

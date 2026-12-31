@@ -9,7 +9,12 @@ const AboutMe = () => {
         <h2 className='section-title'>About me</h2>
         <div className={styles.container}>
           <div className={styles.image}>
-            <img src='/images/about_me_headshot.webp' alt='' />
+            <img
+              src='/images/about_me_headshot.webp'
+              alt=''
+              width={512}
+              height={551}
+            />
           </div>
           <div className={styles.content}>
             <div className={styles.text}>

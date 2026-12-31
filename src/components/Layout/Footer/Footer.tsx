@@ -12,6 +12,8 @@ const Footer = () => {
             <div className={styles.image}>
               <img
                 src='/images/DLWD_logo_inverted_small.webp'
+                width={619}
+                height={200}
                 alt='Deer Lakes Web Design Icon'
               />
             </div>
