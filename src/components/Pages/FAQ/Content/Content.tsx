@@ -54,7 +54,8 @@ interface FAQItemProps {
 const FAQItem: React.FC<FAQItemProps> = ({ faq, isOpen, toggle }) => (
   <div className={styles.faqItem}>
     <button
-      type='button' // <-- add this
+      type='button'
+      aria-expanded={isOpen}
       className={`${styles['faq-question']} ${isOpen ? styles.open : ''}`}
       onClick={toggle}
     >
