@@ -8,7 +8,7 @@ const WhyChooseUs = () => {
     <div className={styles.why_choose_us}>
       <div className='page__inner'>
         <div className={styles.content}>
-          <h1 className='section-title'>Why work with me</h1>
+          <h2 className='section-title'>Why work with me</h2>
           <p className='section-paragraph'>
             A small business site needs to load fast, show up on Google, and make
             it easy to call or email you. Quotes for that usually start in the
@@ -21,7 +21,7 @@ const WhyChooseUs = () => {
                 <div className={styles.icon__container}>
                   <feature.icon className={styles.icon} />
                 </div>
-                <h2 className='card-title'>{feature.title}</h2>
+                <h3 className='card-title'>{feature.title}</h3>
                 <p className='card-paragraph'>{feature.description}</p>
               </div>
             ))}

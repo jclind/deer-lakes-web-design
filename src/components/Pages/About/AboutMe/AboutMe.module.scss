@@ -3,6 +3,10 @@
 .about_me {
   padding-top: $gap-xlarge;
 
+  h2 {
+    margin-bottom: $gap-medium;
+  }
+
   .container {
     width: 100%;
     display: flex;
@@ -20,10 +24,13 @@
       }
     }
     .content {
-      h2,
+      h3,
       p {
         text-align: start;
         margin-bottom: $gap-regular;
+      }
+      h3 {
+        font-size: $fs-large;
       }
       .text {
         margin-bottom: $gap-large;

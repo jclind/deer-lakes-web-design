@@ -6,14 +6,14 @@ const AboutMe = () => {
   return (
     <div className={styles.about_me}>
       <div className='page__inner'>
-        <h1 className='section-title'>About me</h1>
+        <h2 className='section-title'>About me</h2>
         <div className={styles.container}>
           <div className={styles.image}>
             <img src='/images/about_me_headshot.webp' alt='' />
           </div>
           <div className={styles.content}>
             <div className={styles.text}>
-              <h2>My story</h2>
+              <h3>My story</h3>
               <p className='section-paragraph'>
                 I'm Jesse, and I run Deer Lakes Web Design by myself. I've been
                 building websites since 2016. I started because I wanted to know

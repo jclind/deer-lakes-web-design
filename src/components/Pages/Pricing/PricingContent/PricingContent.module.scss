@@ -5,9 +5,12 @@
   margin-bottom: $gap-xxlarge;
   .heading {
     margin-bottom: $gap-large;
-    h1,
-    h2 {
+    h2,
+    h3 {
       text-align: center;
+    }
+    h2 {
+      margin-bottom: $gap-medium;
     }
   }
 }

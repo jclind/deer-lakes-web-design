@@ -6,9 +6,9 @@ const PerformanceInfo = () => {
     <div className={styles.performance_info}>
       <div className={`page__inner ${styles.page__inner}`}>
         <div className={styles.content}>
-          <h1 className={`section-title text-inverted ${styles.box_1}`}>
+          <h2 className={`section-title text-inverted ${styles.box_1}`}>
             Why speed, accessibility, and SEO matter
-          </h1>
+          </h2>
           <div className={`${styles.images_container} ${styles.box_2}`}>
             <div className={styles.chart_image}>
               <img
@@ -32,7 +32,7 @@ const PerformanceInfo = () => {
                   <feature.icon className={styles.icon} />
                 </div>
                 <div className={styles.right}>
-                  <h2 className='text-inverted'>{feature.title}</h2>
+                  <h3 className='text-inverted'>{feature.title}</h3>
                   <p className='text-inverted section-paragraph'>
                     {feature.description}
                   </p>

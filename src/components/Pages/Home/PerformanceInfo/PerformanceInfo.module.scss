@@ -11,8 +11,9 @@ $mobile-width: 380px;
     justify-content: center;
     align-items: center;
 
-    h1 {
+    h2 {
       max-width: 600px;
+      margin-bottom: $gap-medium;
     }
 
     .images_container {
@@ -49,7 +50,8 @@ $mobile-width: 380px;
         .right {
           display: flex;
           flex-direction: column;
-          h2 {
+          h3 {
+            font-size: $fs-large;
             margin-bottom: $gap-small;
           }
           p {

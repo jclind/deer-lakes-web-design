@@ -5,6 +5,9 @@ $feature-height: 325px;
 .why_choose_us {
   background-color: $primary-background;
   .content {
+    > h2 {
+      margin-bottom: $gap-medium;
+    }
     p {
       margin: 0 auto;
     }
@@ -45,7 +48,7 @@ $feature-height: 325px;
           stroke-width: $icon-stroke-width;
         }
       }
-      h2 {
+      h3 {
         display: flex;
         align-items: center;
         justify-content: center;
